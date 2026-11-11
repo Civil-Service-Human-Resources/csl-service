@@ -49,7 +49,7 @@ public class HttpClient implements IHttpClient {
         String fileName = contentDisposition.get(0).replaceFirst("(?i)^.*filename=\"?([^\"]+)\"?.*$", "$1");
         return new DownloadableFile(fileName, response.getBody());
     }
-    
+
     @Override
     public <T, R extends PagedResponse<T>> List<T> getPaginatedRequest(Class<R> pagedResponseClass, UriComponentsBuilder url, Integer maxPageSize) {
         List<T> results = new ArrayList<>();
@@ -57,6 +57,21 @@ public class HttpClient implements IHttpClient {
         url.queryParam("size", maxPageSize).queryParam("page", 0);
         for (int i = 0; i < totalPages; i++) {
             RequestEntity<Void> request = RequestEntity.get(url.build().toUriString()).build();
+            R response = executeRequest(request, pagedResponseClass);
+            results.addAll(response.getContent());
+            totalPages = response.getTotalPages();
+            url.replaceQueryParam("page", i + 1);
+        }
+        return results;
+    }
+
+    @Override
+    public <T, R extends PagedResponse<T>, B> List<T> postPaginatedRequest(Class<R> pagedResponseClass, UriComponentsBuilder url, Integer maxPageSize, B body) {
+        List<T> results = new ArrayList<>();
+        int totalPages = 1;
+        url.queryParam("size", maxPageSize).queryParam("page", 0);
+        for (int i = 0; i < totalPages; i++) {
+            RequestEntity<B> request = RequestEntity.post(url.build().toUriString()).body(body);
             R response = executeRequest(request, pagedResponseClass);
             results.addAll(response.getContent());
             totalPages = response.getTotalPages();

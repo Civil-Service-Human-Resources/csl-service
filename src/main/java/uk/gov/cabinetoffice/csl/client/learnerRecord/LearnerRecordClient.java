@@ -3,6 +3,7 @@ package uk.gov.cabinetoffice.csl.client.learnerRecord;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.RequestEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -147,18 +148,17 @@ public class LearnerRecordClient implements ILearnerRecordClient {
     }
 
     @Override
-    public List<LearnerRecordEvent> getLearnerRecordEvents(LearnerRecordEventQuery query) {
+    public List<LearnerRecordEvent> queryLearnerRecordEvents(LearnerRecordEventQuery query) {
         UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromPath(configParams.getLearnerRecordEventsUrl());
-        if (!isEmpty(query.getEventTypes())) {
-            uriBuilder.queryParam("eventTypes", query.getEventTypes());
-        }
-        if (!isEmpty(query.getResourceIds())) {
-            uriBuilder.queryParam("resourceIds", query.getResourceIds());
-        }
-        if (!isEmpty(query.getUserId())) {
-            uriBuilder.queryParam("userId", query.getUserId());
-        }
-        return httpClient.getPaginatedRequest(LearnerRecordEventPagedResponse.class, uriBuilder, configParams.getLearnerRecordsMaxPageSize());
+        return httpClient.postPaginatedRequest(LearnerRecordEventPagedResponse.class, uriBuilder, configParams.getLearnerRecordsMaxPageSize(), query);
+    }
+
+    @Override
+    public LearnerRecordEventPagedResponse queryLearnerRecordEvents(LearnerRecordEventQuery query, Pageable pageableParams) {
+        UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromPath(configParams.getLearnerRecordEventsUrl());
+        uriBuilder.queryParam("size", pageableParams.getPageSize()).queryParam("page", pageableParams.getPageNumber());
+        RequestEntity<LearnerRecordEventQuery> request = RequestEntity.post(uriBuilder.build().toUriString()).body(query);
+        return httpClient.executeRequest(request, LearnerRecordEventPagedResponse.class);
     }
 
     private <Output, Input> List<Output> processBulkResourceOutput(BulkCreateOutput<Output, Input> response) {

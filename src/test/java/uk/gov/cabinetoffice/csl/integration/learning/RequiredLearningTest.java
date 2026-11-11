@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import uk.gov.cabinetoffice.csl.domain.csrs.CivilServant;
-import uk.gov.cabinetoffice.csl.domain.learnerrecord.record.LearnerRecordEventQuery;
 import uk.gov.cabinetoffice.csl.integration.IntegrationTestBase;
 import uk.gov.cabinetoffice.csl.util.TestDataService;
 import uk.gov.cabinetoffice.csl.util.data.ArrayJsonContentBuilder;
@@ -179,9 +178,13 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1"), moduleRecords);
         cslStubService.getLearnerRecord().getLearnerRecords("userId", "course1", 0, courseRecord);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), learnerRecordEventsResponseWithNoContent);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, learnerRecordEventsResponseWithNoContent);
 
         mockMvc.perform(get("/learning/required/detailed/userId")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -257,9 +260,13 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2", "module3"), moduleRecords);
         cslStubService.getLearnerRecord().getLearnerRecords("userId", "course1", 0, courseRecord);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), learnerRecordEventsResponseWithNoContent);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, learnerRecordEventsResponseWithNoContent);
 
         mockMvc.perform(get("/learning/required/detailed/userId")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -344,9 +351,13 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2", "module3"), moduleRecords);
         cslStubService.getLearnerRecord().getLearnerRecords("userId", "course1", 0, courseRecord);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), learnerRecordEventsResponseWithNoContent);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, learnerRecordEventsResponseWithNoContent);
 
         mockMvc.perform(get("/learning/required/detailed/userId")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -431,9 +442,13 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2", "module3"), moduleRecords);
         cslStubService.getLearnerRecord().getLearnerRecords("userId", "course1", 0, courseRecord);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), learnerRecordEventsResponseWithNoContent);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, learnerRecordEventsResponseWithNoContent);
         mockMvc.perform(get("/learning/required/detailed/userId")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().is2xxSuccessful())
@@ -478,10 +493,14 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getLearningCatalogue().getMandatoryLearningMap(depToCourseRequiredLearningCourseSingleModule);
         cslStubService.getLearningCatalogue().getCourses(List.of("course1"), courseSingleModule);
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .resourceIds(List.of("course1"))
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), eventsResponse);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, eventsResponse);
         mockMvc.perform(get("/learning/required")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().is2xxSuccessful())
@@ -535,10 +554,14 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getLearningCatalogue().getMandatoryLearningMap(depToCourseRequiredLearningCourseMultipleModules);
         cslStubService.getLearningCatalogue().getCourses(List.of("course1"), courseMultipleModules);
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .resourceIds(List.of("course1"))
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), eventsResponse);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, eventsResponse);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2"), moduleRecords);
         mockMvc.perform(get("/learning/required?HOMEPAGE_COMPLETE_REQUIRED_COURSES=false")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -652,10 +675,14 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getLearningCatalogue().getMandatoryLearningMap(depToCourseRequiredLearningCourseMultipleModules);
         cslStubService.getLearningCatalogue().getCourses(List.of("course1"), courseMultipleModules);
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .resourceIds(List.of("course1"))
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), learnerRecordEvents);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, learnerRecordEvents);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2"), moduleRecords);
         cslStubService.getLearnerRecord().getLearnerRecords("userId", "course1", 0, courseRecords);
         cslStubService.getLearnerRecord().createLearnerRecordEvent(learnerRecords, createLearnerRecordEventsResponse);
@@ -769,10 +796,14 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getLearningCatalogue().getMandatoryLearningMap(depToCourseRequiredLearningCourseMultipleModules);
         cslStubService.getLearningCatalogue().getCourses(List.of("course1"), courseMultipleModules);
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .resourceIds(List.of("course1"))
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), learnerRecordEvents);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, learnerRecordEvents);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2"), moduleRecords);
         cslStubService.getLearnerRecord().getLearnerRecords("userId", "course1", 0, courseRecords);
         cslStubService.getLearnerRecord().createLearnerRecordEvent(learnerRecords, createLearnerRecordEventsResponse);
@@ -834,10 +865,14 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getLearningCatalogue().getMandatoryLearningMap(depToCourseRequiredLearningCourseMultipleModules);
         cslStubService.getLearningCatalogue().getCourses(List.of("course1"), courseMultipleModules);
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .resourceIds(List.of("course1"))
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), eventsResponse);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, eventsResponse);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2"), moduleRecords);
         mockMvc.perform(get("/learning/required")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -904,10 +939,14 @@ public class RequiredLearningTest extends IntegrationTestBase {
         cslStubService.getLearningCatalogue().getMandatoryLearningMap(depToCourseRequiredLearningCourseMultipleModules);
         cslStubService.getLearningCatalogue().getCourses(List.of("course1"), courseMultipleModules);
         cslStubService.getCsrsStubService().getCivilServant("userId", civilServant);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0,
-                LearnerRecordEventQuery.builder().userId("userId")
-                        .resourceIds(List.of("course1"))
-                        .eventTypes(List.of("COMPLETE_COURSE")).build(), eventsResponse);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, eventsResponse);
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module1", "module2"), moduleRecords);
         mockMvc.perform(get("/learning/required")
                         .contentType(MediaType.APPLICATION_JSON))
