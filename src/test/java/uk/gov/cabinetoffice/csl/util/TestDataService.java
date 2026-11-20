@@ -148,7 +148,7 @@ public class TestDataService {
     }
 
     public Audience generateRequiredAudience(String departmentCode) {
-        return new Audience("audId", "audience", new ArrayList<>(), new ArrayList<>(List.of(departmentCode)), new ArrayList<>(), "P1M", Audience.Type.REQUIRED_LEARNING,
+        return new Audience("audience", List.of(), List.of(departmentCode), List.of(), List.of(), "P1M", Audience.Type.REQUIRED_LEARNING,
                 LocalDate.now().plusDays(1L), null);
     }
 
