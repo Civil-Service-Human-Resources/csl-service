@@ -29,6 +29,7 @@ public class JsonCourseBuilder extends BaseJsonBuilder {
         return builder;
     }
 
+
     private ObjectNode createAudience() {
         ArrayNode aud = getOrCreateArray("audiences");
         ObjectNode item = aud.addObject();
@@ -86,6 +87,11 @@ public class JsonCourseBuilder extends BaseJsonBuilder {
             areasOfWorkArray.add(aow);
         }
         audId++;
+        return this;
+    }
+
+    public JsonCourseBuilder level(String level) {
+        root.put("level", level);
         return this;
     }
 
