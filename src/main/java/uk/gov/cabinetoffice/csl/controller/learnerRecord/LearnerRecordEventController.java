@@ -12,7 +12,7 @@ import uk.gov.cabinetoffice.csl.domain.learnerrecord.record.LearnerRecordEventQu
 import uk.gov.cabinetoffice.csl.service.LearnerRecordService;
 
 @RestController
-@RequestMapping("/learner-records")
+@RequestMapping("/learner-record-events")
 class LearnerRecordEventController {
 
     private final LearnerRecordService learnerRecordService;
