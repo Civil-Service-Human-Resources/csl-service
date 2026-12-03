@@ -73,7 +73,8 @@ public class SecurityConfig {
                         "/admin/**",
                         "/user/**",
                         "/reset-cache/**",
-                        "/jobs/**")
+                        "/jobs/**",
+                        "/learner-record-events/**")
                 .cors().and().csrf().disable()
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and().authorizeHttpRequests(requests -> requests.anyRequest().authenticated())
