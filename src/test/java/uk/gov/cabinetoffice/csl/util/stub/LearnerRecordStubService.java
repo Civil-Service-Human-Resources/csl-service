@@ -200,7 +200,7 @@ public class LearnerRecordStubService {
     }
 
     public StubMapping queryLearnerRecordEvents(Integer page, String query, String response) {
-        MappingBuilder mappingBuilder = WireMock.post(urlPathEqualTo("/learner_record_api/learner_record_events"))
+        MappingBuilder mappingBuilder = WireMock.post(urlPathEqualTo("/learner_record_api/learner_record_events/query"))
                 .withQueryParam("size", equalTo("50"))
                 .withQueryParam("page", equalTo(page.toString()))
                 .withRequestBody(equalToJson(query));

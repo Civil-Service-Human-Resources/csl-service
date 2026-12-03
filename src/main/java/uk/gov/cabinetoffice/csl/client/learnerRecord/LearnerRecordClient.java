@@ -155,7 +155,7 @@ public class LearnerRecordClient implements ILearnerRecordClient {
 
     @Override
     public LearnerRecordEventPagedResponse queryLearnerRecordEvents(LearnerRecordEventQuery query, Pageable pageableParams) {
-        UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromPath(configParams.getLearnerRecordEventsUrl());
+        UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromPath(configParams.getQueryLearnerRecordEventsUrl());
         uriBuilder.queryParam("size", pageableParams.getPageSize()).queryParam("page", pageableParams.getPageNumber());
         RequestEntity<LearnerRecordEventQuery> request = RequestEntity.post(uriBuilder.build().toUriString()).body(query);
         return httpClient.executeRequest(request, LearnerRecordEventPagedResponse.class);
