@@ -6,7 +6,6 @@ import com.github.tomakehurst.wiremock.stubbing.StubMapping;
 import org.springframework.stereotype.Service;
 import uk.gov.cabinetoffice.csl.domain.learnerrecord.ID.LearnerRecordResourceId;
 import uk.gov.cabinetoffice.csl.domain.learnerrecord.booking.BookingDto;
-import uk.gov.cabinetoffice.csl.domain.learnerrecord.record.LearnerRecordEventQuery;
 import uk.gov.cabinetoffice.csl.domain.learnerrecord.record.LearnerRecordQuery;
 import uk.gov.cabinetoffice.csl.util.CslTestUtil;
 
@@ -200,18 +199,12 @@ public class LearnerRecordStubService {
         );
     }
 
-    public StubMapping getLearnerRecordEvents(Integer page, LearnerRecordEventQuery query, String response) {
-        MappingBuilder mappingBuilder = WireMock.get(urlPathEqualTo("/learner_record_api/learner_record_events"))
-                .withQueryParam("userId", equalTo(query.getUserId()))
+    public StubMapping queryLearnerRecordEvents(Integer page, String query, String response) {
+        MappingBuilder mappingBuilder = WireMock.post(urlPathEqualTo("/learner_record_api/learner_record_events/query"))
                 .withQueryParam("size", equalTo("50"))
-                .withQueryParam("page", equalTo(page.toString()));
+                .withQueryParam("page", equalTo(page.toString()))
+                .withRequestBody(equalToJson(query));
 
-        if (query.getEventTypes() != null) {
-            mappingBuilder.withQueryParam("eventTypes", equalTo(String.join(",", query.getEventTypes())));
-        }
-        if (query.getResourceIds() != null) {
-            query.getResourceIds().forEach(resourceId -> mappingBuilder.withQueryParam("resourceIds", equalTo(resourceId)));
-        }
         return stubFor(
                 mappingBuilder
                         .withHeader("Authorization", equalTo("Bearer token"))

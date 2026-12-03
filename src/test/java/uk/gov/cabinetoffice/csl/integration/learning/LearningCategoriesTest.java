@@ -3,7 +3,6 @@ package uk.gov.cabinetoffice.csl.integration.learning;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import uk.gov.cabinetoffice.csl.domain.learnerrecord.record.LearnerRecordEventQuery;
 import uk.gov.cabinetoffice.csl.integration.IntegrationTestBase;
 import uk.gov.cabinetoffice.csl.util.TestDataService;
 import uk.gov.cabinetoffice.csl.util.data.ArrayJsonContentBuilder;
@@ -180,8 +179,14 @@ public class LearningCategoriesTest extends IntegrationTestBase {
         cslStubService.getCsrsStubService().getCivilServant("userId", testDataService.generateCivilServant());
         cslStubService.getLearningCatalogue().getCoursesForLearningTag(1L, 0, 20, learningTagCoursesResponse);
         cslStubService.getLearningCatalogue().getCourses(List.of("course1", "course2", "course3"), learningCatalogueCoursesResponse);
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0, LearnerRecordEventQuery.builder().userId("userId").resourceIds(List.of("course1", "course2", "course3"))
-                .eventTypes(List.of("COMPLETE_COURSE")).build(), ArrayJsonContentBuilder.create().getAsPaginatedAndBuild(0, 20, 1));
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1", "course2", "course3"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, ArrayJsonContentBuilder.create().getAsPaginatedAndBuild(0, 20, 1));
         cslStubService.getLearnerRecord().getModuleRecords(List.of("userId"), List.of("module5"), """
                 {"moduleRecords": []}
                 """);
@@ -273,8 +278,14 @@ public class LearningCategoriesTest extends IntegrationTestBase {
                     "totalPages": 1
                 }
                 """;
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0, LearnerRecordEventQuery.builder().userId("userId").resourceIds(List.of("course1", "course2", "course3"))
-                .eventTypes(List.of("COMPLETE_COURSE")).build(), eventsResponse);
+        String query = """
+                {
+                    "userIds": ["userId"],
+                    "resourceIds": ["course1", "course2", "course3"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """;
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, query, eventsResponse);
 
         String moduleRecordResponse = ArrayJsonContentBuilder.create(
                 JsonModuleRecordBuilder.create("module5", "course3", "userId", "link", "2024-01-01T10:00:00")
