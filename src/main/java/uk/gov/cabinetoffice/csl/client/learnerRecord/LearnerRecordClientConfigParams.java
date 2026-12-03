@@ -17,6 +17,7 @@ public class LearnerRecordClientConfigParams {
     private final String moduleRecordsUrl;
     private final Integer moduleRecordBatchSize;
     private final String learnerRecordEventsUrl;
+    private final String queryLearnerRecordEventsUrl;
 
     public String getEventUrl(String eventUid) {
         return String.format("%s/%s", eventsUrl, eventUid);
