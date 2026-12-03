@@ -149,7 +149,7 @@ public class LearnerRecordClient implements ILearnerRecordClient {
 
     @Override
     public List<LearnerRecordEvent> queryLearnerRecordEvents(LearnerRecordEventQuery query) {
-        UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromPath(configParams.getLearnerRecordEventsUrl());
+        UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromPath(configParams.getQueryLearnerRecordEventsUrl());
         return httpClient.postPaginatedRequest(LearnerRecordEventPagedResponse.class, uriBuilder, configParams.getLearnerRecordsMaxPageSize(), query);
     }
 
