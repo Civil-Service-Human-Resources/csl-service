@@ -3,6 +3,7 @@ package uk.gov.cabinetoffice.csl.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.Cache;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import uk.gov.cabinetoffice.csl.client.learnerRecord.GetModuleRecordParams;
 import uk.gov.cabinetoffice.csl.client.learnerRecord.ILearnerRecordClient;
@@ -82,7 +83,11 @@ public class LearnerRecordService {
     }
 
     public List<LearnerRecordEvent> getLearnerRecordEvents(LearnerRecordEventQuery query) {
-        return client.getLearnerRecordEvents(query);
+        return client.queryLearnerRecordEvents(query);
+    }
+
+    public LearnerRecordEventPagedResponse queryLearnerRecordEvents(LearnerRecordEventQuery query, Pageable pageableParams) {
+        return client.queryLearnerRecordEvents(query, pageableParams);
     }
 
     public List<LearnerRecord> getLearnerRecords(List<? extends ILearnerRecordResourceID> ids) {

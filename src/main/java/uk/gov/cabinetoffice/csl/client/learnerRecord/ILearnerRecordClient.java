@@ -1,5 +1,6 @@
 package uk.gov.cabinetoffice.csl.client.learnerRecord;
 
+import org.springframework.data.domain.Pageable;
 import uk.gov.cabinetoffice.csl.domain.learnerrecord.ModuleRecord;
 import uk.gov.cabinetoffice.csl.domain.learnerrecord.booking.BookingDto;
 import uk.gov.cabinetoffice.csl.domain.learnerrecord.event.EventDto;
@@ -26,7 +27,9 @@ public interface ILearnerRecordClient {
 
     List<LearnerRecord> getLearnerRecords(LearnerRecordQuery query);
 
-    List<LearnerRecordEvent> getLearnerRecordEvents(LearnerRecordEventQuery query);
+    List<LearnerRecordEvent> queryLearnerRecordEvents(LearnerRecordEventQuery query);
+
+    LearnerRecordEventPagedResponse queryLearnerRecordEvents(LearnerRecordEventQuery query, Pageable pageableParams);
 
     List<LearnerRecord> createLearnerRecords(List<LearnerRecordDto> newLearnerRecords);
 

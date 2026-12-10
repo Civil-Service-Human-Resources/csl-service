@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import uk.gov.cabinetoffice.csl.domain.csrs.CivilServant;
-import uk.gov.cabinetoffice.csl.domain.learnerrecord.record.LearnerRecordEventQuery;
 import uk.gov.cabinetoffice.csl.domain.learnerrecord.record.LearnerRecordQuery;
 import uk.gov.cabinetoffice.csl.domain.learningcatalogue.CourseStatus;
 import uk.gov.cabinetoffice.csl.domain.learningcatalogue.SearchForCoursesParams;
@@ -134,8 +133,12 @@ public class UserLearningTest extends IntegrationTestBase {
                     }
                 }
                 """);
-
-        cslStubService.getLearnerRecord().getLearnerRecordEvents(0, LearnerRecordEventQuery.builder().userId("userId").eventTypes(List.of("COMPLETE_COURSE")).build(), """
+        cslStubService.getLearnerRecord().queryLearnerRecordEvents(0, """
+                {
+                    "userIds": ["userId"],
+                    "eventTypes": ["COMPLETE_COURSE"]
+                }
+                """, """
                 {
                     "content": [
                         {
