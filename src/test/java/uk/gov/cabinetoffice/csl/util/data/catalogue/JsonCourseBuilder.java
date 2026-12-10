@@ -43,8 +43,7 @@ public class JsonCourseBuilder extends BaseJsonBuilder {
         item.putArray("departments").add(departmentCode);
         item.put("name", "Required audience name")
                 .put("requiredBy", requiredBy)
-                .put("type", "REQUIRED_LEARNING")
-                .put("id", "requiredAudId");
+                .put("type", "REQUIRED_LEARNING");
         return item;
     }
 

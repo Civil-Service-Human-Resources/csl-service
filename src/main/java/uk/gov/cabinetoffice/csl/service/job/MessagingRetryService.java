@@ -43,14 +43,14 @@ public class MessagingRetryService {
         Integer processed = messages.stream().map(m -> {
             try {
                 jmsClient.sendMessage(m);
-                if (client.clearFailedMessage(m.getMessageId())) {
-                    return 1;
-                }
-                return 0;
             } catch (Exception e) {
-                log.error("Exception when attempting to re-send message. Not clearing from queue.");
+                log.error("Exception when attempting to re-send message. Not clearing from queue.", e);
                 return 0;
             }
+            if (client.clearFailedMessage(m.getMessageId())) {
+                return 1;
+            }
+            return 0;
         }).reduce(0, Integer::sum);
         return new FailedMessagesResult(messages.size(), processed);
     }
