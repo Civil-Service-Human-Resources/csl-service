@@ -34,7 +34,9 @@ public class Course implements IParentLearningResource<Module>, Cacheable {
     private String learningOutcomes;
     private Collection<LearningTagOverview> learningTags = Collections.emptyList();
     private CourseStatus status;
+    private CourseLevel level;
     private CourseVisibility visibility;
+    private Boolean hasBeenPublished;
     private Collection<Module> modules = Collections.emptyList();
     private List<Audience> audiences = Collections.emptyList();
 
@@ -49,6 +51,11 @@ public class Course implements IParentLearningResource<Module>, Cacheable {
         } else {
             return "blended";
         }
+    }
+
+    @JsonIgnore
+    public List<LearningTagOverview> getOrderedLearningTags() {
+        return getLearningTags().stream().sorted(Comparator.comparing(LearningTagOverview::getName, String::compareToIgnoreCase)).toList();
     }
 
     @JsonIgnore
