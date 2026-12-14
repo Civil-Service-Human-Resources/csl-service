@@ -279,7 +279,7 @@ public class AdminManagementTest extends IntegrationTestBase {
                                               "name": "Blank audience name"
                                           },
                                           {
-                                              "id": "requiredAudId",
+                                              "id": "aud0",
                                               "type": "REQUIRED_LEARNING",
                                               "organisations": [
                                                   "OrgName2"
