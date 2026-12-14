@@ -62,74 +62,77 @@ public class CourseOverviewTest extends IntegrationTestBase {
                 .andExpect(status().is2xxSuccessful())
                 .andExpect(content().json("""
                         {
-                            "id": "course1",
-                            "title": "A Course 1",
-                            "description": "A Course 1",
-                            "learningOutcomes": null,
-                            "status": "PUBLISHED",
-                            "isInLearningPlan": "IS_IN_LEARNING_PLAN",
-                            "type": "blended",
-                            "duration": 300,
-                            "learningTags": [
-                                {
-                                    "id": 1,
-                                    "urlSlug": "project-management",
-                                    "name": "Project Management"
-                                }
-                            ],
-                            "grades": [
-                                "AA",
-                                "G7",
-                                "AO"
-                            ],
-                            "areasOfWork": [
-                                "Commercial",
-                                "Finance"
-                            ],
-                            "costInPounds": 0,
-                            "modules": [
-                                {
-                                    "id": "module1",
-                                    "title": "module 1",
-                                    "description": "module 1",
-                                    "mandatory": true,
-                                    "associatedLearning": false,
-                                    "type": "link",
-                                    "duration": 0,
-                                    "costInPounds": 0,
-                                    "state": "IN_PROGRESS",
-                                    "mustConfirmBooking": false
-                                },
-                                {
-                                    "id": "module2",
-                                    "title": "module 2",
-                                    "description": "module 2",
-                                    "mandatory": false,
-                                    "associatedLearning": false,
-                                    "type": "elearning",
-                                    "duration": 100,
-                                    "costInPounds": 0,
-                                    "state": "COMPLETED",
-                                    "mustConfirmBooking": false
-                                },
-                                {
-                                    "id": "module3",
-                                    "title": "module 3",
-                                    "description": "module 3",
-                                    "mandatory": true,
-                                    "associatedLearning": false,
-                                    "type": "file",
-                                    "duration": 200,
-                                    "costInPounds": 0,
-                                    "state": "NULL",
-                                    "mustConfirmBooking": false,
-                                    "filename": "file",
-                                    "extension": "txt",
-                                    "sizeInKb": 1000
-                                }
-                            ],
-                            "mandatoryModuleCount": 2
-                        }
+                             "id": "course1",
+                             "title": "A Course 1",
+                             "description": "A Course 1",
+                             "learningOutcomes": "A Course 1 learning outcomes",
+                             "status": "PUBLISHED",
+                             "visibility": "PUBLIC",
+                             "level": null,
+                             "isInLearningPlan": "IS_IN_LEARNING_PLAN",
+                             "type": "blended",
+                             "duration": 300,
+                             "hasBeenPublished":null,
+                             "learningTags": [
+                                 {
+                                     "id": 1,
+                                     "urlSlug": "project-management",
+                                     "name": "Project Management"
+                                 }
+                             ],
+                             "grades": [
+                                 "AA",
+                                 "G7",
+                                 "AO"
+                             ],
+                             "areasOfWork": [
+                                 "Commercial",
+                                 "Finance"
+                             ],
+                             "costInPounds": 0,
+                             "modules": [
+                                 {
+                                     "id": "module1",
+                                     "title": "module 1",
+                                     "description": "module 1",
+                                     "mandatory": true,
+                                     "associatedLearning": false,
+                                     "type": "link",
+                                     "duration": 0,
+                                     "costInPounds": 0,
+                                     "state": "IN_PROGRESS",
+                                     "mustConfirmBooking": false
+                                 },
+                                 {
+                                     "id": "module2",
+                                     "title": "module 2",
+                                     "description": "module 2",
+                                     "mandatory": false,
+                                     "associatedLearning": false,
+                                     "type": "elearning",
+                                     "duration": 100,
+                                     "costInPounds": 0,
+                                     "state": "COMPLETED",
+                                     "mustConfirmBooking": false
+                                 },
+                                 {
+                                     "id": "module3",
+                                     "title": "module 3",
+                                     "description": "module 3",
+                                     "mandatory": true,
+                                     "associatedLearning": false,
+                                     "type": "file",
+                                     "duration": 200,
+                                     "costInPounds": 0,
+                                     "state": "NULL",
+                                     "mustConfirmBooking": false,
+                                     "filename": "file",
+                                     "extension": "txt",
+                                     "sizeInKb": 1000
+                                 }
+                             ],
+                             "mandatoryModuleCount": 2
+                         }
                         """, true));
     }
 
@@ -162,11 +165,14 @@ public class CourseOverviewTest extends IntegrationTestBase {
                             "id": "course1",
                             "title": "A Course 1",
                             "description": "A Course 1",
-                            "learningOutcomes": null,
+                            "learningOutcomes": "A Course 1 learning outcomes",
                             "status": "PUBLISHED",
+                            "visibility": "PUBLIC",
+                            "level": null,
                             "isInLearningPlan": "CANNOT_BE_ADDED_TO_LEARNING_PLAN",
                             "type": "blended",
                             "duration": 300,
+                            "hasBeenPublished":null,
                             "learningTags": [
                                 {
                                     "id": 1,
@@ -233,7 +239,7 @@ public class CourseOverviewTest extends IntegrationTestBase {
     @Test
     public void testCourseOverviewForBookedCourse() throws Exception {
         String course = ArrayJsonContentBuilder.create(JsonCourseBuilder.create("course1", "A Course 1")
-                .addFaceToFaceModule("module1", "Module 1", false, 100, "event1", BigDecimal.valueOf(100L),
+                .addFaceToFaceModule("module1", "Module 1", 100, "event1", BigDecimal.valueOf(100L),
                         new DateRangeJsonValues("12:00", "14:00", "2022-01-02"),
                         new DateRangeJsonValues("09:00", "11:00", "2022-01-01"))
                 .addLearningTag(1L, "Project Management", "project-management")
@@ -256,11 +262,14 @@ public class CourseOverviewTest extends IntegrationTestBase {
                             "id": "course1",
                             "title": "A Course 1",
                             "description": "A Course 1",
-                            "learningOutcomes": null,
+                            "learningOutcomes": "A Course 1 learning outcomes",
                             "status": "PUBLISHED",
+                            "visibility": "PUBLIC",
+                            "level": null,
                             "isInLearningPlan": "CANNOT_BE_ADDED_TO_LEARNING_PLAN",
                             "type": "face-to-face",
                             "duration": 14400,
+                            "hasBeenPublished":null,
                             "learningTags": [
                                 {
                                     "id": 1,
@@ -309,7 +318,7 @@ public class CourseOverviewTest extends IntegrationTestBase {
                             "id": "course1",
                             "title": "A Course 1",
                             "description": "A Course 1",
-                            "learningOutcomes": null,
+                            "learningOutcomes": "A Course 1 learning outcomes",
                             "status": "ARCHIVED",
                             "isInLearningPlan": "CANNOT_BE_ADDED_TO_LEARNING_PLAN",
                             "type": "blended",
