@@ -3,6 +3,7 @@ package uk.gov.cabinetoffice.csl.integration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import uk.gov.cabinetoffice.csl.util.TestDataService;
 import uk.gov.cabinetoffice.csl.util.data.ArrayJsonContentBuilder;
 import uk.gov.cabinetoffice.csl.util.data.catalogue.DateRangeJsonValues;
@@ -14,6 +15,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -295,5 +297,47 @@ public class AdminManagementTest extends IntegrationTestBase {
                                   }
                                 """, true
                 ));
+    }
+
+    @Test
+    public void testCreateCourse() throws Exception {
+        cslStubService.getCsrsStubService().getGradesDefaultResponse();
+        cslStubService.getCsrsStubService().getOrganisations(testDataService.generateOrganisationalUnitsPagedResponse());
+        String expectedInput = """
+                {
+                  "visibility": "PUBLIC",
+                  "title": "Test Course",
+                  "shortDescription": "Test short description",
+                  "description": "Test description",
+                  "level": "AWARENESS"
+                }""";
+        String output = JsonCourseBuilder.create("course1", "Test course")
+                .build();
+        cslStubService.getLearningCatalogue().createCourse(expectedInput, output);
+        mockMvc.perform(post("/admin/management/courses")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(expectedInput))
+                .andExpect(status().is2xxSuccessful())
+                .andExpect(content().json(
+                        """
+                                {
+                                  "id":"course1",
+                                  "title":"Test course",
+                                  "description":"Test course",
+                                  "learningOutcomes":"Test course learning outcomes",
+                                  "status":"PUBLISHED",
+                                  "visibility":"PUBLIC",
+                                  "type":"unknown",
+                                  "duration":0,
+                                  "learningTags":[],
+                                  "grades":[],
+                                  "areasOfWork":[],
+                                  "costInPounds":0,
+                                  "modules":[],
+                                  "mandatoryModuleCount":0,
+                                  "faceToFaceModuleOverviews":[],
+                                  "audiences":[]
+                                  }
+                                """));
     }
 }

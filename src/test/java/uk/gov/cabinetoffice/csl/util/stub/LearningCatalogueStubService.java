@@ -227,4 +227,14 @@ public class LearningCatalogueStubService {
         );
     }
 
+    public StubMapping createCourse(String expectedInput, String courseResponse) {
+        return stubFor(
+                WireMock.post(urlPathEqualTo("/learning_catalogue/courses"))
+                        .withRequestBody(equalToJson(expectedInput, true, true))
+                        .withHeader("Authorization", equalTo("Bearer token"))
+                        .willReturn(aResponse()
+                                .withHeader("Content-Type", "application/json")
+                                .withBody(courseResponse))
+        );
+    }
 }

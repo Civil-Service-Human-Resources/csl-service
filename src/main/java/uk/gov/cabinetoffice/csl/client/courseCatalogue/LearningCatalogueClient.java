@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriComponentsBuilder;
 import uk.gov.cabinetoffice.csl.client.IHttpClient;
 import uk.gov.cabinetoffice.csl.client.model.BulkUpdateResponse;
+import uk.gov.cabinetoffice.csl.controller.course.model.CreateCourseDto;
 import uk.gov.cabinetoffice.csl.controller.learning.model.BulkLearningTagUpdateResponse;
 import uk.gov.cabinetoffice.csl.controller.learning.model.LearningTagCourseAssignmentRequest;
 import uk.gov.cabinetoffice.csl.controller.learning.model.LearningTagUpdateRequest;
@@ -183,6 +184,12 @@ public class LearningCatalogueClient implements ILearningCatalogueClient {
         String url = config.getLearningTagUrl() + "/courses";
         RequestEntity<LearningTagCourseAssignmentRequest> requestEntity = RequestEntity.post(url).body(request);
         return httpClient.executeRequest(requestEntity, BulkLearningTagUpdateResponse.class);
+    }
+
+    @Override
+    public Course createCourse(CreateCourseDto model) {
+        RequestEntity<CreateCourseDto> requestEntity = RequestEntity.post(config.getCourseUrl()).body(model);
+        return httpClient.executeRequest(requestEntity, Course.class);
     }
 
 }
