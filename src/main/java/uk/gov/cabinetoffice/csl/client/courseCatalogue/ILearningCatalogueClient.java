@@ -2,6 +2,7 @@ package uk.gov.cabinetoffice.csl.client.courseCatalogue;
 
 import org.springframework.data.domain.Sort;
 import uk.gov.cabinetoffice.csl.client.model.BulkUpdateResponse;
+import uk.gov.cabinetoffice.csl.controller.course.model.CreateCourseDto;
 import uk.gov.cabinetoffice.csl.controller.learning.model.BulkLearningTagUpdateResponse;
 import uk.gov.cabinetoffice.csl.controller.learning.model.LearningTagCourseAssignmentRequest;
 import uk.gov.cabinetoffice.csl.controller.learning.model.LearningTagUpdateRequest;
@@ -50,4 +51,6 @@ public interface ILearningCatalogueClient {
     LearningTagUpdateResponse deleteCoursesFromLearningTag(Long tagId, LearningTagUpdateRequest request);
 
     BulkLearningTagUpdateResponse assignCoursesToLearningTags(LearningTagCourseAssignmentRequest request);
+
+    Course createCourse(CreateCourseDto model);
 }

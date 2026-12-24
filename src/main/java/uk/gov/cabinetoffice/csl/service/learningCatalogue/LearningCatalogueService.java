@@ -1,5 +1,6 @@
 package uk.gov.cabinetoffice.csl.service.learningCatalogue;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.Cache;
@@ -7,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import uk.gov.cabinetoffice.csl.client.courseCatalogue.ILearningCatalogueClient;
+import uk.gov.cabinetoffice.csl.controller.course.model.CreateCourseDto;
 import uk.gov.cabinetoffice.csl.controller.learning.model.*;
 import uk.gov.cabinetoffice.csl.controller.model.CancelEventDto;
 import uk.gov.cabinetoffice.csl.controller.model.RequiredLearningCourseMapResponse;
@@ -264,4 +266,9 @@ public class LearningCatalogueService {
         return bulkLearningTagUpdateResponse;
     }
 
+    public Course createCourse(@Valid CreateCourseDto model) {
+        Course course = client.createCourse(model);
+        cache.put(course, utilService.getDurationUntilTomorrow(ChronoUnit.SECONDS));
+        return course;
+    }
 }
